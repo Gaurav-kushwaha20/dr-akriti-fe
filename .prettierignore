@@ -1,0 +1,35 @@
+# Ignore dependencies
+node_modules
+package-lock.json
+yarn.lock
+
+# Build output
+build
+dist
+coverage
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+
+# Prettier and config files themselves
+.prettierrc
+.prettierignore
+
+# IDE / system files
+.vscode
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript build output (if using TS)
+*.tsbuildinfo
+
+# Generated files
+public/*.js
+public/*.css

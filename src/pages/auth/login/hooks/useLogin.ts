@@ -1,0 +1,68 @@
+import { usePostDataMutation } from '@/api/api';
+import { useFormik } from 'formik';
+import { useNavigate } from 'react-router-dom';
+import * as Yup from 'yup';
+import { PATH } from '@/constant/path';
+
+const useLogin = () => {
+  const navigate = useNavigate();
+  const [, { isLoading, isSuccess, isError }] = usePostDataMutation();
+
+  const formik = useFormik({
+    initialValues: {
+      email: 'admin@example.com',
+      password: 'password',
+    },
+    validationSchema: Yup.object().shape({
+      email: Yup.string().required('Email is required'),
+      password: Yup.string()
+        .required('Password is required')
+        .min(4, 'Password must be at least 6 characters'),
+      //  .matches(/(?=.*[A-Z])/, "Password must contain at least one uppercase letter")
+      //  .matches(/(?=.*\d)/, "Password must contain at least one number")
+      //  .matches(/(?=.*[!@#$%^&*()_+={}\[\]:;"\'<>,.?/\\|`~])/, "Password must contain at least one special character"),
+    }),
+    onSubmit: async () => {
+      console.log('login');
+      navigate(PATH.dashboard.dashboard);
+      // const res = await login({
+      //   url: endpoints.login,
+      //   data: values,
+      // });
+      // const response: ILoginSuccess = res?.data;
+      // const error = res?.error as ILoginError;
+      // if ("error" in response && response.error) {
+      //   handleErrors(res as ApiResponse, (errors) => {
+      //     if (errors.general) {
+      //       showErrorMessage(errors.general);
+      //     } else {
+      //       Object.entries(errors).forEach(([field, msg]) => {
+      //         showErrorMessage(`${field}: ${msg}`);
+      //       });
+      //     }
+      //   });
+      //   return;
+      // }
+      // if (response && response?.status === "success") {
+      //   setCookie({
+      //     cookieName: "accessToken",
+      //     value: response?.data?.accessToken,
+      //     expiresIn: COOKIE_CONFIG.accessTokenExpiryDuration,
+      //   });
+      //   setCookie({
+      //     cookieName: "refreshToken",
+      //     value: response?.data?.refreshToken,
+      //     expiresIn: COOKIE_CONFIG.refreshTokenExpiryDuration,
+      //   });
+      //   navigate(PATH.dashboard.dashboard);
+      //   showSuccessMessage(response?.message);
+      // } else if (error) {
+      //   showErrorMessage(error?.data?.message);
+      // }
+    },
+  });
+
+  return { formik, isLoading, isSuccess, isError };
+};
+
+export default useLogin;

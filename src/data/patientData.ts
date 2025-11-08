@@ -1,0 +1,40 @@
+// patientsData.js
+
+export const patientsData = [
+  {
+    id: '1',
+    userName: 'Sajana Maharjan',
+    email: 'sajana@gmail.com',
+    phone: '9876543210',
+    dateTime: '8 Mar 2025 11:11 am',
+    userType: 'General',
+    treatmentInterest: 'IVF',
+    lastLogin: 'a Day Ago',
+    status: 'Active',
+    isBlocked: false,
+  },
+  {
+    id: '2',
+    userName: 'Raju Pradhan',
+    email: 'sajana@gmail.com',
+    phone: '9876543210',
+    dateTime: '8 Mar 2025 11:11 am',
+    userType: 'Pre-MF',
+    treatmentInterest: 'Consultation',
+    lastLogin: '2 month',
+    status: 'Inactive',
+    isBlocked: false,
+  },
+  {
+    id: '3',
+    userName: 'Ramesh Bhattarai',
+    email: 'sajana@gmail.com',
+    phone: '9876543210',
+    dateTime: '8 Mar 2025 11:11 am',
+    userType: 'Active-IVF',
+    treatmentInterest: 'IVF',
+    lastLogin: 'New',
+    status: 'New Join',
+    isBlocked: true,
+  },
+];
